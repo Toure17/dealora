@@ -1,0 +1,37 @@
+# Lancement complet : docker compose up --build
+# Renseignez d'abord JWT_ACCESS_SECRET et JWT_REFRESH_SECRET (voir README).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dealora
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dealora}
+      POSTGRES_DB: dealora
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealora"]
+      interval: 5s
+      retries: 10
+  api:
+    build: ./apps/api
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://dealora:${DB_PASSWORD:-dealora}@db:5432/dealora
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?définissez JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?définissez JWT_REFRESH_SECRET}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      UPLOAD_DIR: /data/uploads
+    volumes: [uploads:/data/uploads]
+  web:
+    build:
+      context: ./apps/web
+      args: { API_URL: "http://api:4000" }
+    environment:
+      API_URL: http://api:4000
+    depends_on: [api]
+    ports: ["3000:3000"]
+volumes:
+  dbdata:
+  uploads:

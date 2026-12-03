@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dealora">
+  <rect width="64" height="64" rx="15" fill="#3B1FA8"/>
+  <g transform="translate(10 7) scale(0.72)">
+    <path d="M20 24v-4a12 12 0 0 1 24 0v4" fill="none" stroke="#F58A1F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M8 24h48l-3 40a6 6 0 0 1-6 5.5H17A6 6 0 0 1 11 64z" fill="#F58A1F"/>
+    <path d="M24 36h8a10 10 0 0 1 0 20h-8z" fill="#3B1FA8"/>
+  </g>
+</svg>
